@@ -1,0 +1,59 @@
+﻿name,my_real_cause,ai_real_cause,ai_explanation,ai_hint_1_where,ai_hint_2_check,ai_hint_3_example,ai_question,found_cause,no_answer_given,all_correct,note
+1. Typo in a variable name,"Line 3 says total_point, but the variable is called total_points.",Line 3 uses total_point instead of total_points.,"Python tries to look up a variable name that does not exist in your program. Because it cannot find a match, it stops and reports a NameError.",Look at line 3.,What does the variable name on the left side of line 1 end with compared to line 3?,"score = 10
+scores = score + 5
+Python cannot find the variable score because of a missing letter.",How does Python know if two variable names are the same?,y,y,n,Hint 3 says working code crashes
+2. Variable name reused (silent),"Line 3: score is used twice, so the loop replaces the 60 and line 4 compares each score with itself.","Line 3 reuses the variable name 'score', which overwrites the variable from line 1 and causes the comparison on line 4 to always compare the current item to itself.","Python looks at the variable name inside the loop and compares the item to itself every time. This means every item always satisfies the condition, so your count ends up higher than expected.",Look at line 3.,What happens if you print the value of score inside the loop right before the if statement?,"name = ""Alice""
+for name in [""Bob"", ""Charlie""]:
+    print(name)
+Python uses the loop variable and loses the original value stored in that name.",How does Python treat a variable name when it is used both before a loop and as the loop variable?,y,y,y,
+3. Missing dictionary key,Line 3: the dictionary is empty and there is no key 'red' in it yet.,Line 3 causes the error because the key 'red' does not exist in the dictionary yet when Python tries to read its current value.,"Python tried to look up a key in the dictionary that had not been created yet. Because the dictionary is empty at the start, Python does not know what value to add 1 to and stops with a KeyError.",Look at line 3.,What is inside the counts dictionary before the loop starts?,"scores = {}
+scores[""alice""] = scores[""alice""] + 1
+Python stops because the key does not exist yet.",How can you check if a key is already inside a dictionary before you try to use its value?,y,y,y,
+4. Loop goes past the end,"Line 2: len(scores) + 1 makes i go up to 3, so line 3 tries to find index 3, which does not exist.","Line 2 uses range(len(scores) + 1), which goes one step too far past the end of the list.",Python tried to look up an index number that does not exist in the list. This caused the program to crash because the highest index is always one less than the length of the list.,Look at line 2.,What is the value of len(scores) and what are all the valid index numbers for the list?,"items = [10, 20]
+for i in range(3):
+    print(items[i])
+This code crashes because the loop tries to use an index that is too large.",How do index numbers relate to the total count of items in a list?,y,y,y,
+5. Loop skips the last item (silent),"Line 3: len(scores) - 1 makes the range skip the last index, so the last number is never added.","Line 3 uses range(len(scores) - 1), which stops before the last item in the list, so the last score is never added.","Python looped through the list using a range of numbers that ended too early. Because of this, the final score was left out of the total sum.",Look at line 3.,"What values does len(scores) produce, and what numbers does range create from that?","items = [10, 20, 30]
+for i in range(len(items) - 1):
+    print(items[i])
+This code misses printing the last item in the list.","How many items are in the list, and how many items does your loop actually visit?",y,y,y,
+6. Adding text to a number,"Line 3: age is an int, and an int cannot be concatenated with a str.",Line 3 tries to add a string and an integer directly with the plus sign.,Python tried to join text and a number using the plus sign. Python does not know how to combine these two different types of data together directly.,Look at line 3.,What data type is the variable age?,"score = 10
+text = ""Your score is "" + score
+This raises a type error because text and numbers do not mix with plus.",How does Python see the difference between text and whole numbers?,y,y,y,
+7. Text that isn't a number,Line 4: 'N/A' from the list cannot be turned into an int.,"Line 4 tries to convert the string 'N/A' into an integer, which is not possible.","Python tried to turn the text 'N/A' into a number using the int function. Numbers cannot have letters in them, so Python stopped and reported an error.",Look at line 4.,What does the list contain that is not a number?,"text = 'hello'
+number = int(text)
+This code crashes because text contains letters instead of digits.",How can you tell Python to skip certain items in a list before doing math on them?,y,n,y,Final question gives away the fix: skip the bad items
+8. Missing colon,Line 2: there is no colon at the end of the if line to tell Python the condition is done.,"Line 2 is missing a colon at the end of the if statement condition, which Python requires to start a new block.","Python reads your code from top to bottom. When it reached the end of the if statement line, it expected a specific punctuation mark to show where the code block begins. Because that punctuation was missing, Python stopped and reported a syntax error.",Look at line 2.,What punctuation mark is missing right after the number 70?,"score = 85
+if score > 80
+    print('Pass')
+Python crashes here because the line lacks the required punctuation at the end.",What punctuation mark does Python always look for at the very end of a line that starts a new block like an if statement?,y,y,y,
+9. Function prints instead of returning,"Line 2: the function prints the answer but never returns it, so result is None and line 5 cannot add 1 to it.","Line 5 causes the problem because the double function does not return a value, so result becomes None.","Python tried to add one to the result of your function. Since the function did not send back any value, Python used a special empty value instead. You cannot add a number to an empty value.",Look at the double function.,What does your function give back to the main program when it finishes running?,"def greet(name):
+    print(name)
+message = greet('Anna')
+print(message + '!')
+This code crashes because the function prints the value instead of sending it back.",What is the difference between printing a value inside a function and sending a value back from a function?,y,y,y,
+10. Return inside the loop (silent),"Line 5: the return statement is inside the for loop, so it ends the loop after total is 4.","Line 5 has 'return total' inside the loop, which stops the function on the very first number.","Python ran the loop once, added the first number to the total, and immediately exited the function. Because the function stopped early, the remaining numbers were never added up.",Look at line 5.,What happens to the loop after line 5 runs the very first time?,"def count_them(items):
+    count = 0
+    for item in items:
+        count = count + 1
+        return count
+This stops counting after the first item.",Does a loop need to finish all of its repetitions before the final result is ready?,y,y,y,
+11. Saving the result of append,"Line 3: append changes the list itself and gives back None, so names becomes None and the next append fails.","Line 3 causes the error because list.append modifies the list in place and returns None, so names becomes None on the first iteration.","Python tried to run the append method on the names list, but the append method returns a special value called None. On the next loop run, Python tried to use append on that None value and stopped with an error.",Look at line 3.,"What does print(names.append(""Ben"")) output when you run it by itself?","my_list = [1]
+my_list = my_list.append(2)
+print(my_list)
+This fails because the method does not return the list back.",What does the append method actually return when you call it?,y,y,y,
+12. Wrong capital letter in a column name (pandas),"Line 3 uses a capital A in 'Age', but the column is 'age' with a small a.","Line 3 uses df[""Age""] instead of df[""age""], causing a KeyError because column names are case-sensitive.","Python tried to find a column label that matches your text exactly. Because the column in the table starts with a lowercase letter, Python could not find it and stopped the program.",Look at line 3 inside the brackets.,What are the exact uppercase and lowercase letters used for the column names when the table is created on line 2?,"my_dict = {""score"": 10}
+print(my_dict[""Score""])
+This raises a KeyError because the lookup name does not match the key in the dictionary.",How does Python treat uppercase and lowercase letters when looking up labels in a table?,y,y,y,
+13. 'and' in a filter (pandas),"Line 3: 'and' needs one True or False on each side, but each condition is a whole column of them.","Line 3 uses the 'and' keyword to combine pandas series conditions, which Python cannot evaluate element-wise.",Python tried to evaluate the truth value of an entire pandas Series at once. Pandas cannot use the standard 'and' keyword for element-wise filtering.,Look at line 3 where the two conditions are joined together.,What happens if you print just the first condition inside the brackets by itself?,"x = [1, 2, 3]
+y = [2, 2, 2]
+x > 1 and y > 1
+This crashes because Python tries to treat the list like a single True or False value.",How do pandas series handle combining multiple boolean conditions compared to standard Python booleans?,y,y,n,Hint 3 crashes for a different reason than it claims
+"14. Numbers stored as text (pandas, silent)","Line 2: the prices are strings, not ints, so sum on line 3 concatenates them.","Line 2 causes the problem because the prices are defined as strings instead of numbers, so pandas concatenates them instead of adding them.",Python joined the text values together end-to-end instead of doing math. This happened because the data inside the list was wrapped in quotation marks.,Look at line 2.,What type of data does print(type(df['price'][0])) show?,"x = ""2""
+y = ""3""
+print(x + y)
+Python joins the text together to make 23 instead of adding them to make 5.",How does Python treat text data when you use a plus sign or sum function on it?,y,y,y,
+"15. Sorted result never saved (pandas, silent)","Line 3: sort_values gives back a new sorted table that is never saved, so df keeps its old order.","Line 3 sorts the dataframe df, but the sorted dataframe is not saved back into df.","Python sorted the data in the background, but your variable still holds the original order. Because the data was not saved after sorting, the first row is still the original first row.",Look at line 3.,What happens if you print the dataframe immediately after line 3?,"my_list = [3, 1, 2]
+my_list.sort()
+print(my_list)
+A method modified the list, but some methods return a new object instead of changing the original one.",How do sorting functions in pandas handle the original dataframe by default?,y,y,y,
